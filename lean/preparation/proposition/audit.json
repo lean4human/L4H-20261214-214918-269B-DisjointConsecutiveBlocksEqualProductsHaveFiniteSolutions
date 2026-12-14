@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n₁ 可为零并使第一段从 1 开始。段序及段长推出 n₂ 至少为 4。",
+      "clause": "offsets",
+      "conclusion": "由两个偏移量得到的首项同原式一致。所有允许的首项都由自然数偏移量表示。",
+      "definitions": "偏移量比该段首项小一。因此正整数段对应非负偏移量。",
+      "dependencies": "Target.lean 第 4 行用四个自然数坐标。加一后得到段首，无需额外定义。",
+      "hypotheses": "每段的所有因子为正是原文语境，且冻结稿明确写出非负整数。",
+      "nonvacuity": "四元组 (0,4,4,4) 符合偏移量、段长与段序条件。",
+      "quantifiers": "两个偏移量都来自四元组内的自然数坐标，随每个候选解取值。",
+      "scope_and_credit": "原式第 28 页沿用正整数因子语境。固定 Formal Conjectures 第 43 至 52 行明确同一自然数释读。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度 4 可通过段长筛选，长度 3 只在印刷第 29 页首的比值变体允许。",
+      "clause": "lengths",
+      "conclusion": "满足原式段长条件的四元组与满足 Lean 两处段长条件的四元组相同。",
+      "definitions": "整数长度严格大于 3 等价于自然数长度至少为 4。",
+      "dependencies": "使用 Target.lean 第 5 行的两条自然数顺序条件，并作为乘积区间的上界。",
+      "hypotheses": "原式（8）引入句同时列出 k₁>3 和 k₂>3，Lean 同时用两个严格不等式。",
+      "nonvacuity": "长度 5 与 4 可同时满足段长和位置条件，例如 (0,5,5,4)。",
+      "quantifiers": "两段长度均为四元组内可变坐标，每段独立满足下界。",
+      "scope_and_credit": "Er76d 第 28 页式（8）是本条来源。Rakaczki 定理 B 的长度作为固定参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "等号 n₁+k₁=n₂ 允许相邻，第二段从第一段末项的下一个整数开始。",
+      "clause": "disjoint-blocks",
+      "conclusion": "两个非空区间没有共同元素，给定的顺序也保留在 Lean 的谓词中。",
+      "definitions": "第一段最大因子是 n₁+k₁，第二段最小因子是 n₂+1。",
+      "dependencies": "只需 Target.lean 第 5 行的自然数加法与顺序，两个区间非空由段长条件推出。",
+      "hypotheses": "原式印为 n₁+k₁≤n₂。整数上这恰好等价于第一段末项严格小于第二段首项。",
+      "nonvacuity": "(0,4,4,4) 给出相邻段。(0,3,4,4) 让两段都含 4，因而被排除。",
+      "quantifiers": "段序谓词在每个四元组上检查，第一段始终在第二段左侧。",
+      "scope_and_credit": "Er76d 第 28 页在式（8）上方列出该位置条件，第 29 页的比值变体也保留该条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "索引从 1 开始并包含段长端点。式（8）的系数为 1，等价地两边均为未缩放乘积。",
+      "clause": "product-equality",
+      "conclusion": "Lean 的等式与原式（8）相同，两种语言的独立公式也呈现同一组端点、因子与等号。",
+      "definitions": "Finset.Icc 1 k 是从 1 到 k 的闭区间。对 i 应用 n+i 恰取该段的每个因子一次。",
+      "dependencies": "依赖 Mathlib 的 Finset.Icc 与 Finset.prod，冻结目标没有额外的自定义乘积。",
+      "hypotheses": "两段长度使两个有限区间都非空。每个因子是自然数且至少为 1。",
+      "nonvacuity": "(0,4,4,4) 给出的两个乘积是 24 和 1680，所以会被等式筛除。",
+      "quantifiers": "每个允许的四元组各计算两个块乘积，i 和 j 只在各自连乘内取值。",
+      "scope_and_credit": "Er76d 第 28 页式（8）给出等积。印刷第 29 页另写 P₁=rP₂，逐个固定有理数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许空解集。固定任意两段长的解对有限，仅能给出全解集的一部分。",
+      "clause": "all-quadruples-finite",
+      "conclusion": "有限与无限分别对应闭合命题及其否定，完整回答式（8）的真假问题。",
+      "definitions": "Lean 用集合推导式同时应用段长、段序和等积三个筛选，再以 Set.Finite 表示有限。",
+      "dependencies": "Target.lean 第 4 至 7 行的四元组集合与 Set.Finite 直接表达原句。固定上游换序可逆。",
+      "hypotheses": "集合成员须满足原式的全部条件，两个长度都没有在集合外固定。",
+      "nonvacuity": "可取任意自然数 t 并令 (n₁,n₂,k₁,k₂)=(t,t+4,4,4) 得到无限多个候选四元组，最后由等积筛出解。",
+      "quantifiers": "两个偏移量和两个段长都在同一个解集中变化，有限性作用于全部有序四元组。",
+      "scope_and_credit": "Er76d 第 28 页式（8）下方断言有限。固定有理比另有段长边界，全解分类另有尚缺的外部验收规格。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f14dcc3dd3ae2c36fbec4fccaf4b424dbb16a9424d0e1f56fe191a4d0472e0d",
+  "repository": "lean4human/L4H-20261214-214918-269B-DisjointConsecutiveBlocksEqualProductsHaveFiniteSolutions",
+  "reviewer_operation": "site-review-MHPbqsk2tPRy4A4M_aZlfKJoCWp-S1Gh600g-vvcTFk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印刷第 28 页式（8）的引入句给出两段长和段序，公式给出两个连续整数乘积，紧随其后的句子指定解集有限。结合正整数因子语境及固定 Formal Conjectures 的非负偏移量释读，冻结题面对每个有序四元组精确表达原有条件。Lean 在同一集合收集所有满足者并取 Set.Finite。证明该闭合命题回答有限，证明其否定回答无限。第 28 页末明确枚举四个解变量，第 29 页首给出另一个按固定有理数计数的问法。",
+  "source_digest": "1c988a1b9e96efb27a45f9e182f74a3c435d84ef2bc59429df86959767a90fc1",
+  "target_id": "proposition"
+}
