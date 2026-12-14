@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "d64cc7ebdf97df8c57ee80a1f9f8d2f5bf45d9810a9c1435662b6efdd52ccf70",
-      "source": {
-        "revision": "d90a4557928515cfefc3f1a51098c0e9096b6e3f",
-        "path": "README.md",
-        "sha256": "1c988a1b9e96efb27a45f9e182f74a3c435d84ef2bc59429df86959767a90fc1",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 28, equation (8), including the sentence asserting finiteness beneath the display.",
-        "prior_credit": "Paul Erdős proposed the finiteness conjecture. Beukers, Shorey and Tijdeman established finiteness for fixed distinct lengths. Saradha and Shorey ruled out lengths in a two-to-one ratio for positive offsets, and Nguyen Xuan Tho gave an elementary proof. The Formal Conjectures Authors supplied the existing Lean formulation."
-      },
       "reading": {
         "en": {
           "statement": "Is the set of ordered quadruples $(n_1,n_2,k_1,k_2)$ satisfying the following equality finite?\n\n$$\\prod_{i=1}^{k_1}(n_1+i)=\\prod_{j=1}^{k_2}(n_2+j).$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于两段不相交连续整数等积解有限的猜想",
           "value": "这项命题要求在两个起点和两段长度同时变化时，判定不相交连续整数段的乘积能否只有有限次相等。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两段各自最短为 4，段长 3 只在跨页问法中允许。n₁+k₁=n₂ 表示相邻，重叠一个端点则不合格。两段长度相等时，第二区间的对应因子逐个更大。",
+        "correspondence": {
+          "conclusion": "所有同时满足段长、位置及等积条件的有序自然数四元组组成有限集合。四个坐标都可以随解变化。",
+          "correspondence": "对任一四元组，逐项展开 Finset.Icc 1 k 上的乘积，即得到式（8）中的同一批因子。条件逐项成立的四元组一一对应，上游声明仅交换了中间两个坐标，有限性在该双射下保持。",
+          "definitions": "四元组依次为两个起点偏移量和两个段长。正整数段从 n₁+1 到 n₁+k₁、从 n₂+1 到 n₂+k₂，连乘索引包含各自的两个端点。",
+          "hypotheses": "两个偏移量为非负整数，两个整数段长均严格大于 3。第一段末项 n₁+k₁ 小于第二段首项 n₂+1，当且仅当 n₁+k₁≤n₂。",
+          "reviewer": "site-review-MHPbqsk2tPRy4A4M_aZlfKJoCWp-S1Gh600g-vvcTFk",
+          "scope": "本次批准限于式（8）的有限性猜想。印刷第 28 页末至第 29 页首的有理比问题另设每次固定的系数和较低的段长门槛。全解分类仍缺外部验收规格。",
+          "source_statement": "Er76d 印刷第 28 页（PDF 第 4 页）式（8）前从 “More generally one could conjecture” 开始，式后说 “has only a finite number of solutions.” 题面将这个猜想写成是否有限的真假问题。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib，使用自然数、有限闭区间、连乘和 Set.Finite。固定 Formal Conjectures 声明提供独立对照，书面部分结果只用于归功。",
+        "domains": "式（8）承接原文关于连续正整数因子的语境。冻结稿与固定的 Formal Conjectures 388 均取非负偏移量，允许第一段从 1 开始。四个自然数坐标包括整数段长至少为 4 的全部情况。",
+        "evidence": {
+          "audit_sha256": "c0361d5f28a3cc6776d80c9b4a3f3c078626b91aa32da5d4ab1498116927a8b1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f14dcc3dd3ae2c36fbec4fccaf4b424dbb16a9424d0e1f56fe191a4d0472e0d"
+        },
+        "nonvacuity": "(0,4,4,4) 满足位置和长度条件，给出相邻的 1 至 4 和 5 至 8。其乘积分别为 24 和 1680，展示等积条件对允许四元组的实际筛选。有限性也容许解集为空。",
+        "preparer": "site-publication-d90a4557928515cfefc3f1a51098c0e9096b6e3f",
+        "reviewer": "site-review-MHPbqsk2tPRy4A4M_aZlfKJoCWp-S1Gh600g-vvcTFk",
+        "source_sha256": "1c988a1b9e96efb27a45f9e182f74a3c435d84ef2bc59429df86959767a90fc1",
+        "target_digest": "d64cc7ebdf97df8c57ee80a1f9f8d2f5bf45d9810a9c1435662b6efdd52ccf70"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 28, equation (8), including the sentence asserting finiteness beneath the display.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the finiteness conjecture. Beukers, Shorey and Tijdeman established finiteness for fixed distinct lengths. Saradha and Shorey ruled out lengths in a two-to-one ratio for positive offsets, and Nguyen Xuan Tho gave an elementary proof. The Formal Conjectures Authors supplied the existing Lean formulation.",
+        "revision": "d90a4557928515cfefc3f1a51098c0e9096b6e3f",
+        "sha256": "1c988a1b9e96efb27a45f9e182f74a3c435d84ef2bc59429df86959767a90fc1"
+      },
+      "state": "ready",
+      "target_digest": "d64cc7ebdf97df8c57ee80a1f9f8d2f5bf45d9810a9c1435662b6efdd52ccf70"
     }
   }
 }
